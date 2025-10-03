@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias</title>
+  <link rel="stylesheet" href="css/categorias.css">
+  <link rel="icon" href="imagens/icon2.png" class="icone-circular">
+ </head>
+  <body>
+   <header>
+     <div class="logo-container">
+       <a href="index.html"> <img id="logo-claro" src="imagens/logo-claro.png" alt="Comparou Logo">
+         <img id="logo-escuro" src="imagens/logo-escuro.png" alt="Comparou Logo Dark Mode" style="display: none;">
+       </a>
+     </div>
+    </header>
+  <button id="toggle-dark">🌙 Modo Escuro</button>
+
+   <nav>
+    <a href="index.html">Home</a>
+    <a href="categorias.html">Categorias</a>
+    <a href="login.html">Login</a>
+    <a href="quem-somos.html">Sobre Nós</a>
+   </nav>
+   <div class="container">
+     <div class="search-box">
+       <input type="text" id="searchInput" placeholder="O que você está procurando hoje?">
+     </div>
+   </div>
+<section class="categories">
+<h2>Categorias</h2>
+<div class="card-grid">
+    <a href="categoria-template.html?cat=eletronicos" class="card-link"> <div class="card">Eletrônicos</div> </a>
+    <a href="categoria-template.html?cat=perifericos" class="card-link"> <div class="card">Periféricos</div> </a>
+    <a href="categoria-template.html?cat=consoles" class="card-link"> <div class="card">Consoles</div> </a>
+    <a href="categoria-template.html?cat=hardware" class="card-link"> <div class="card">Hardware</div> </a>
+    <a href="categoria-template.html?cat=games" class="card-link"> <div class="card">Games</div> </a>
+</div>
+</section>  
+   <footer>
+        Endereço: Estrada do carioca, 123, Rio de Janeiro - RJ<br>
+        Telefone: (21) 1234-5678<br>
+       Instagram: <a href="https://instagram.com/comparou" target="_blank">@comparoucomprou</a>
+        <p>&copy; 2025 Comparou. Todos os direitos reservados.</p>
+    </footer>
+    <script>
+  const searchInput = document.getElementById('searchInput');
+  const cards = document.querySelectorAll('.card-grid:first-of-type .card'); // seleciona os cards dos destaques
+
+  searchInput.addEventListener('input', () => {
+    const value = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(value) ? '' : 'none';
+    });
+  });
+</script>
+<script src="js/gerenciador-usuario.js"></script>
+<script src="js/darkmode.js"></script>
+    </body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuário</title>
+    <link rel="stylesheet" href="css/formulario.css"> 
+    <link rel="icon" href="imagens/icon2.png" class="icone-circular">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img id="logo-claro" src="imagens/logo-claro.png" alt="Comparou Logo">
+                <img id="logo-escuro" src="imagens/logo-escuro.png" alt="Comparou Logo Dark Mode" style="display: none;">
+            </a>
+        </div>
+    </header>
+
+    <button id="toggle-dark">🌙 Modo Escuro</button>
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categorias.html">Categorias</a>
+        <a href="login.html">Login</a>
+        <a href="quem-somos.html">Sobre Nós</a>
+    </nav>
+
+    <div class="form-container">
+        <h1>Cadastro de Usuário</h1>
+        
+        <form id="meuFormulario">
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+            <div class="form-group">
+                <label for="dataNascimento">Data de Nascimento:</label>
+                <input type="date" id="dataNascimento" name="dataNascimento" required>
+            </div>
+            <div class="form-group">
+                <label for="cpf">CPF:</label>
+                <input type="text" id="cpf" name="cpf" title="Digite um CPF válido" required>
+                <span id="erroCPF" class="mensagem-erro"></span>
+
+                <label for="cep">CEP:</label>
+                <input type="text" id="cep" name="cep" title="Digite um CEP com 8 números" required>
+                <span id="loadingCep" class="loading-cep" style="display: none;">Buscando...</span>
+                <span id="erroCEP" class="mensagem-erro"></span>
+            </div>
+            <div class="form-group">
+                <label for="endereco">Endereço (Rua, Av.):</label>
+                <input type="text" id="endereco" name="endereco" required>
+            </div>
+            <div class="form-group">
+                <label for="numero">Número:</label>
+                <input type="text" id="numero" name="numero" required>
+            </div>
+            <div class="form-group">
+                <label for="complemento">Complemento (Opcional):</label>
+                <input type="text" id="complemento" name="complemento">
+            </div>
+            <div class="form-group">
+                <label for="bairro">Bairro:</label>
+                <input type="text" id="bairro" name="bairro" required>
+            </div>
+            <div class="form-group">
+                <label for="cidade">Cidade:</label>
+                <input type="text" id="cidade" name="cidade" required>
+            </div>
+            <div class="form-group">
+                <label for="estado">Estado (UF):</label>
+                <input type="text" id="estado" name="estado" required maxlength="2">
+            </div>
+            <div class="form-group">
+                <label for="usuario">Nome de Usuário:</label>
+                <input type="text" id="usuario" name="usuario" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="senha">Senha:</label>
+                <div class="password-input-container">
+                    <input type="password" id="senha" name="senha" required>
+                    <button type="button" id="toggleSenha" class="toggle-password-button" aria-label="Mostrar senha">👁️</button>
+                </div>
+                <span id="erroSenha" class="mensagem-erro"></span>
+            </div>
+            <div class="form-group">
+                <label for="confirmarSenha">Confirmar Senha:</label>
+                <div class="password-input-container">
+                    <input type="password" id="confirmarSenha" name="confirmarSenha" required>
+                    <button type="button" id="toggleConfirmarSenha" class="toggle-password-button" aria-label="Mostrar senha">👁️</button>
+                </div>
+                <span id="erroConfirmarSenha" class="mensagem-erro"></span> 
+            </div>
+            <div class="form-actions">
+                <button type="reset">Limpar</button>
+                <button type="submit">Cadastrar</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="popup-codigo" class="popup-container" style="display:none;">
+        <div class="popup-content">
+            <h2>Cadastro Realizado!</h2>
+            <p>Guarde seu código de verificação de 2 etapas. Você precisará dele para fazer login.</p>
+            <p>Seu código é:</p>
+            <h3 id="codigo-gerado"></h3>
+            <button id="btn-ir-login" class="popup-button">Ir para o Login</button>
+        </div>
+    </div>
+
+    <footer>
+        Endereço: Estrada do carioca, 123, Rio de Janeiro - RJ<br>
+        Telefone: (21) 1234-5678<br>
+        Instagram: <a href="https://instagram.com/comparou" target="_blank">@comparoucomprou</a>
+        <p>&copy; 2025 Comparou. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/darkmode.js"></script>
+    <script src="js/gerenciador-usuario.js"></script>
+    <script src="js/validacoes.js"></script> 
+</body>
+</html>
